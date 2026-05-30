@@ -1,5 +1,8 @@
 import ProgressTracker from "./progressTracker.jsx";
 import {Link} from "react-router-dom";
+const getInfo = localStorage.getItem('userData');
+const makeParse = JSON.parse(getInfo);
+const num = Number(makeParse.userData.incomeAmount);
 function Home() {
     return (
         <div>
@@ -7,7 +10,7 @@ function Home() {
             <Link to="/form">
                 Form
             </Link>
-            <ProgressTracker currentAmount={2} goalAmount={2}/>
+            <ProgressTracker currentAmount={93} goalAmount={num}/>
         </div>
     );
 }

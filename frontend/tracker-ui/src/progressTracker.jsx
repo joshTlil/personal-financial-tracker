@@ -1,11 +1,12 @@
 import "./assets/css/progressTracker.css";
 const getInfo = localStorage.getItem('userData');
 const makeParse = JSON.parse(getInfo);
-const income = Number(makeParse.userData.incomeAmount);
+const num = Number(makeParse.userData.incomeAmount);
 const payType = makeParse.userData.incomeType;
 
-function ProgressTracker({currentAmount, income}){
-    const progress = (currentAmount / income) * 100;
+function ProgressTracker({currentAmount, goalAmount}){
+    const progress = (currentAmount / goalAmount) * 100;
+    console.log(progress);
     const overlayStyle = {
         background: `conic-gradient(
             #4caf50 ${progress}%,
@@ -22,7 +23,7 @@ function ProgressTracker({currentAmount, income}){
                      style={{width: `${progress}%`}}>
                 </div>
                 <span className="progress-bar-text">
-                    0/{income}
+                    ${currentAmount}/{num}
                 </span>
             </div>
 
