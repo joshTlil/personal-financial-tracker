@@ -10,7 +10,15 @@ function Home() {
             <Link to="/form">
                 Form
             </Link>
-            <ProgressTracker currentAmount={93} goalAmount={num}/>
+            <span>  </span>
+            <Link to="/bills">
+                Bills
+            </Link>
+            <span>  </span>
+            <Link to="/goals">
+                Goals
+            </Link>
+            <ProgressTracker currentAmount={915} goalAmount={num}/>
         </div>
     );
 }
